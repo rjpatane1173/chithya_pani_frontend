@@ -1,0 +1,241 @@
+/* Score Calculation Animation */
+.score-calculation {
+  text-align: center;
+  padding: 2rem;
+}
+
+.calculating-text {
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: 1rem;
+  animation: textPulse 1s ease infinite;
+  font-weight: bold;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.calculating-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.calculating-dots span {
+  width: 15px;
+  height: 15px;
+  background-color: white;
+  border-radius: 50%;
+  animation: dotWave 1.5s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+.calculating-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.calculating-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.result-animation {
+  animation: resultPop 0.5s ease;
+}
+
+.result-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  animation: iconSpin 2s linear infinite;
+}
+
+.result-message {
+  font-size: 1.5rem;
+  color: white;
+  font-weight: bold;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Thief Caught/Escaped Animations */
+.thief-caught, .thief-escaped {
+  text-align: center;
+  padding: 2rem;
+}
+
+.caught-icon, .escaped-icon {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+  animation: bounce 0.5s ease infinite;
+  filter: drop-shadow(0 0 10px rgba(0,0,0,0.3));
+}
+
+.caught-text, .escaped-text {
+  font-size: 3rem;
+  color: white;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 20px rgba(255,255,255,0.5);
+  letter-spacing: 1px;
+}
+
+.caught-text {
+  animation: caughtGlow 0.5s ease infinite;
+}
+
+.escaped-text {
+  animation: escapedGlow 0.5s ease infinite;
+}
+
+.caught-subtext, .escaped-subtext {
+  font-size: 1.5rem;
+  color: rgba(255,255,255,0.9);
+  font-weight: 600;
+}
+
+@keyframes textPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes dotWave {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% { 
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+}
+
+@keyframes resultPop {
+  0% { transform: scale(0); }
+  80% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes iconSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes caughtGlow {
+  0%, 100% { 
+    text-shadow: 0 0 20px #ff4444;
+    color: #ff4444;
+  }
+  50% { 
+    text-shadow: 0 0 40px #ff0000;
+    color: #ff0000;
+  }
+}
+
+@keyframes escapedGlow {
+  0%, 100% { 
+    text-shadow: 0 0 20px #44ff44;
+    color: #44ff44;
+  }
+  50% { 
+    text-shadow: 0 0 40px #00ff00;
+    color: #00ff00;
+  }
+}
+
+/* Tablet Responsive (768px and below) */
+@media (max-width: 768px) {
+  .score-calculation {
+    padding: 1.5rem;
+  }
+
+  .calculating-text {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .calculating-dots {
+    margin-bottom: 1.5rem;
+  }
+
+  .calculating-dots span {
+    width: 12px;
+    height: 12px;
+  }
+
+  .result-icon {
+    font-size: 3.5rem;
+  }
+
+  .result-message {
+    font-size: 1.3rem;
+  }
+
+  .thief-caught, .thief-escaped {
+    padding: 1.5rem;
+  }
+
+  .caught-icon, .escaped-icon {
+    font-size: 4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .caught-text, .escaped-text {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .caught-subtext, .escaped-subtext {
+    font-size: 1.3rem;
+  }
+}
+
+/* Mobile Responsive (480px and below) */
+@media (max-width: 480px) {
+  .score-calculation {
+    padding: 1rem;
+  }
+
+  .calculating-text {
+    font-size: 1.6rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .calculating-dots {
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .calculating-dots span {
+    width: 10px;
+    height: 10px;
+  }
+
+  .result-icon {
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .result-message {
+    font-size: 1.1rem;
+  }
+
+  .thief-caught, .thief-escaped {
+    padding: 1rem;
+  }
+
+  .caught-icon, .escaped-icon {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .caught-text, .escaped-text {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .caught-subtext, .escaped-subtext {
+    font-size: 1.1rem;
+  }
+}

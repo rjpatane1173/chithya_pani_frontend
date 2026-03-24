@@ -1,0 +1,114 @@
+/* Container */
+.container {
+  display: flex;
+  justify-content: center;
+  /* align-items: center;
+  height: 100vh; */
+  background: #1e1e2f;
+}
+
+/* Card */
+.card {
+  background: #2a2a40;
+  padding: 25px;
+  border-radius: 12px;
+  width: 350px;
+  color: white;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Title */
+.card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Form group */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 14px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* Input */
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  background: #3a3a55;
+  color: white;
+}
+
+/* Button group */
+.button-group {
+  display: flex;
+  gap: 5px;
+}
+
+/* Buttons */
+.btn {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background: #444;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: #555;
+}
+
+/* Active button */
+.btn.active {
+  background: #007bff;
+}
+
+/* Preview */
+.preview {
+  background: #1a1a2e;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Error */
+.error {
+  background: #ff4d4d33;
+  color: #ff4d4d;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* Submit button */
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background: #007bff;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.submit-btn:hover {
+  background: #0056b3;
+}
+
+.submit-btn:disabled {
+  background: #555;
+  cursor: not-allowed;
+}

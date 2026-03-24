@@ -1,0 +1,125 @@
+/* Main container - Mobile Scroll Fix */
+.home-container {
+  min-height: 100dvh; /* Changed to min-height so it can stretch if needed */
+  width: 100vw;
+  background: linear-gradient(to bottom right, #1a1a2e, #16213e, #000);
+  position: relative;
+  overflow-x: hidden; 
+  overflow-y: auto; /* Allow vertical scrolling on small screens */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding-bottom: 20px;
+}
+
+/* Background glow effects */
+.bg-effect {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.2;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-purple {
+  width: 300px;
+  height: 300px;
+  background: purple;
+  top: -50px;
+  right: -50px;
+}
+
+.bg-blue {
+  width: 250px;
+  height: 250px;
+  background: blue;
+  bottom: -50px;
+  left: -50px;
+}
+
+/* Content wrapper */
+.home-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 500px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto 0; /* Naturally pushes to the vertical center */
+}
+
+/* Title */
+.home-title {
+  font-size: clamp(32px, 8vw, 48px);
+  font-weight: bold;
+  margin-bottom: 24px;
+  color: white;
+  text-align: center;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* Card */
+.home-card {
+  width: 100%;
+  background: rgba(40, 40, 60, 0.8);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* Tab button */
+.tab-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ccc;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+/* Active states */
+.tab-btn.active.create {
+  background: #4f46e5;
+  color: white;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.4);
+}
+
+.tab-btn.active.join {
+  background: #10b981;
+  color: white;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
+}
+
+/* Content */
+.tab-content {
+  width: 100%;
+}
+
+/* Footer - Overlap Fix */
+.lobby-footer {
+  position: relative; 
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+  margin-top: 20px;
+}

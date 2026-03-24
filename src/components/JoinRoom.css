@@ -1,0 +1,31 @@
+/* Reuse same base styles as CreateRoom */
+
+/* Special Room Code Input */
+.room-code-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: #3a3a55;
+  color: white;
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 5px;
+  font-weight: bold;
+}
+
+/* Small helper text */
+.form-group small {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* Join button (green theme) */
+.submit-btn.join {
+  background: #28a745;
+}
+
+.submit-btn.join:hover {
+  background: #1e7e34;
+}

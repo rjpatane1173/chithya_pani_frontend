@@ -1,0 +1,396 @@
+.score-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  height: 100vh;
+  padding: 1.5rem 1rem;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  overflow-y: auto;
+}
+
+.score-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(255,255,255,0.2);
+}
+
+.score-header h3 {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 0.75rem;
+}
+
+.police-badge-mini {
+  display: inline-block;
+  background: rgba(255,255,255,0.25);
+  padding: 0.3rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.suspect-badge-mini {
+  display: inline-block;
+  background: rgba(255, 68, 68, 0.3);
+  color: #ff9999;
+  padding: 0.3rem 0.85rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 68, 68, 0.5);
+  margin-top: 0.5rem;
+}
+
+.players-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.player-score-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.player-score-item:hover {
+  background: rgba(255,255,255,0.15);
+  transform: translateX(5px);
+}
+
+.player-score-item.is-police {
+  background: rgba(255, 215, 0, 0.25);
+  border-left: 4px solid #ffd700;
+  animation: policeGlow 2s ease infinite;
+}
+
+.player-score-item.is-suspected {
+  background: rgba(255, 68, 68, 0.2);
+  border-left: 4px solid #ff4444;
+  animation: suspectGlow 1.5s ease infinite;
+}
+
+.player-score-item.is-final-target {
+  background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+  border: 2px solid #ff0000;
+  animation: scoreTargetGlow 1s ease infinite;
+  transform: scale(1.02);
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.player-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.host-star {
+  margin-left: 0.25rem;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.police-tag {
+  font-size: 1rem;
+  animation: badgeSpin 3s linear infinite;
+  flex-shrink: 0;
+}
+
+.suspect-tag {
+  font-size: 0.9rem;
+  margin-left: 0.25rem;
+  animation: suspectBlink 1s ease infinite;
+  flex-shrink: 0;
+}
+
+.final-target-tag {
+  font-size: 1rem;
+  margin-left: 0.25rem;
+  animation: tagSpin 2s linear infinite;
+  flex-shrink: 0;
+}
+
+.player-score {
+  font-weight: bold;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.score-value {
+  background: rgba(255,255,255,0.2);
+  padding: 0.3rem 0.7rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.3);
+  font-weight: bold;
+}
+
+.score-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 2px solid rgba(255,255,255,0.2);
+  text-align: center;
+}
+
+.target-score {
+  font-size: 1rem;
+  opacity: 0.95;
+  font-weight: 600;
+}
+
+.final-target-indicator {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: rgba(255, 215, 0, 0.3);
+  border-radius: 10px;
+  text-align: center;
+  font-weight: bold;
+  color: #ffeb3b;
+  animation: indicatorPulse 1s ease infinite;
+  font-size: 0.9rem;
+}
+
+@keyframes policeGlow {
+  0%, 100% { 
+    background: rgba(255, 215, 0, 0.25);
+    box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.2);
+  }
+  50% { 
+    background: rgba(255, 215, 0, 0.4);
+    box-shadow: inset 0 0 15px rgba(255, 215, 0, 0.4);
+  }
+}
+
+@keyframes suspectGlow {
+  0%, 100% { 
+    background: rgba(255, 68, 68, 0.2);
+    box-shadow: inset 0 0 10px rgba(255, 68, 68, 0.1);
+  }
+  50% { 
+    background: rgba(255, 68, 68, 0.35);
+    box-shadow: inset 0 0 15px rgba(255, 68, 68, 0.2);
+  }
+}
+
+@keyframes badgeSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scoreTargetGlow {
+  0%, 100% { 
+    box-shadow: 0 0 10px gold, inset 0 0 10px rgba(255, 165, 0, 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 20px gold, inset 0 0 15px rgba(255, 165, 0, 0.5);
+  }
+}
+
+@keyframes tagSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes indicatorPulse {
+  0%, 100% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes suspectBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Tablet Responsive (768px and below) */
+@media (max-width: 768px) {
+  .score-card {
+    padding: 1rem;
+    height: auto;
+    border-bottom: 3px solid rgba(0,0,0,0.1);
+  }
+
+  .score-header {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .score-header h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .police-badge-mini,
+  .suspect-badge-mini {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.75rem;
+  }
+
+  .players-list {
+    gap: 0.4rem;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 0.5rem;
+  }
+
+  .player-score-item {
+    padding: 0.6rem;
+  }
+
+  .player-name {
+    font-size: 0.9rem;
+  }
+
+  .player-score {
+    font-size: 1rem;
+  }
+
+  .score-value {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .score-footer {
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+  }
+
+  .target-score {
+    font-size: 0.95rem;
+  }
+
+  .final-target-indicator {
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Mobile Responsive (480px and below) */
+@media (max-width: 480px) {
+  .score-card {
+    padding: 0.75rem;
+    height: auto;
+    border-bottom: 3px solid rgba(0,0,0,0.1);
+    border-radius: 0;
+  }
+
+  .score-header {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .score-header h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .police-badge-mini,
+  .suspect-badge-mini {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    display: block;
+    margin-top: 0.3rem;
+  }
+
+  .suspect-badge-mini {
+    margin-top: 0.3rem;
+  }
+
+  .players-list {
+    gap: 0.3rem;
+    max-height: 150px;
+    overflow-y: auto;
+    margin-bottom: 0.3rem;
+  }
+
+  .player-score-item {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .player-score-item:hover {
+    transform: translateX(3px);
+  }
+
+  .player-info {
+    gap: 0.3rem;
+  }
+
+  .player-name {
+    font-size: 0.85rem;
+  }
+
+  .police-tag,
+  .suspect-tag,
+  .final-target-tag,
+  .host-star {
+    font-size: 0.8rem;
+  }
+
+  .player-score {
+    font-size: 0.95rem;
+  }
+
+  .score-value {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.8rem;
+    border-radius: 8px;
+  }
+
+  .score-footer {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+  }
+
+  .target-score {
+    font-size: 0.9rem;
+  }
+
+  .final-target-indicator {
+    padding: 0.4rem;
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Mobile Modal View */
+@media (max-width: 768px) {
+  .mobile-scorecard-overlay .score-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    height: auto;
+    padding: 1.5rem 1rem 1rem 1rem;
+    box-shadow: none;
+    overflow-y: visible;
+  }
+
+  .mobile-scorecard-overlay .score-header {
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+  }
+
+  .mobile-scorecard-overlay .players-list {
+    max-height: none;
+    overflow-y: visible;
+  }
+}

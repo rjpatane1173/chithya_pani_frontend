@@ -1,0 +1,361 @@
+.player-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  transition: all 0.3s ease;
+  border: 3px solid #e0e0e0;
+  min-height: 70px;
+}
+
+.player-card.selectable {
+  cursor: pointer;
+}
+
+.player-card.selectable:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  border-color: #3b82f6;
+  background: linear-gradient(135deg, #f0f4ff 0%, #f8f9ff 100%);
+}
+
+.player-card.suspected {
+  background: linear-gradient(135deg, #fff0f0 0%, #ffdddd 100%);
+  border-color: #ff4444;
+  animation: suspectedPulse 2s ease infinite;
+  box-shadow: 0 0 15px rgba(255, 68, 68, 0.2);
+}
+
+.player-card.selected {
+  border-color: #ff4444;
+  border-width: 4px;
+  box-shadow: 0 0 30px rgba(255, 68, 68, 0.5);
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+  animation: selectedGlow 0.6s ease;
+}
+
+.player-card.self-card {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border-color: #2196f3;
+}
+
+.player-avatar {
+  font-size: 2.5rem;
+  min-width: 50px;
+  text-align: center;
+}
+
+.player-details {
+  flex: 1;
+}
+
+.player-name {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.host-crown {
+  margin-left: 0.5rem;
+  font-size: 1rem;
+}
+
+.player-status {
+  font-size: 0.9rem;
+}
+
+.suspected-badge {
+  background: #ff4444;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  display: inline-block;
+  animation: badgePulse 1s ease infinite;
+}
+
+.selected-indicator {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #ff4444;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  animation: selectedPop 0.3s ease;
+}
+
+.suspected-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255,68,68,0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.suspected-icon {
+  font-size: 3rem;
+  opacity: 0.3;
+  animation: iconFloat 2s ease infinite;
+}
+
+@keyframes suspectedPulse {
+  0%, 100% { 
+    background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%);
+  }
+  50% { 
+    background: linear-gradient(135deg, #ffe0e0 0%, #ffc0c0 100%);
+  }
+}
+
+@keyframes badgePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes selectedPop {
+  0% { transform: scale(0); }
+  80% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.player-card.marked-by-me {
+  border: 3px solid #ff4444;
+  box-shadow: 0 0 15px rgba(255, 68, 68, 0.5);
+  transform: scale(1.02);
+  position: relative;
+  background: linear-gradient(135deg, #fff0f0 0%, #ffe0e0 100%);
+}
+
+.player-card.marked-by-me::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 2px solid #ff0000;
+  border-radius: 14px;
+  animation: borderPulse 1s ease infinite;
+}
+
+.marked-by-me-indicator {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  background: #ff4444;
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  animation: indicatorBounce 0.5s ease infinite;
+  box-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+  z-index: 5;
+}
+
+.suspected-badge {
+  background: #ff4444;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  display: inline-block;
+  animation: badgePulse 1s ease infinite;
+}
+
+/* Different style for "YOU MARKED" badge */
+.suspected-badge:contains('YOU MARKED') {
+  background: #ff0000;
+  border: 2px solid white;
+}
+
+@keyframes borderPulse {
+  0%, 100% { 
+    opacity: 1;
+    border-color: #ff4444;
+  }
+  50% { 
+    opacity: 0.5;
+    border-color: #ff0000;
+  }
+}
+
+@keyframes indicatorBounce {
+  0%, 100% { 
+    transform: scale(1);
+  }
+  50% { 
+    transform: scale(1.2);
+  }
+}
+
+@keyframes selectedGlow {
+  0% {
+    box-shadow: 0 0 10px rgba(255, 68, 68, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 68, 68, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 30px rgba(255, 68, 68, 0.5);
+  }
+}
+
+.final-target-badge {
+  background: linear-gradient(135deg, #ff4444 0%, #ff0000 100%);
+  color: white;
+  padding: 0.35rem 0.85rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  display: inline-block;
+  animation: badgePulse 1s ease infinite;
+  box-shadow: 0 2px 8px rgba(255, 68, 68, 0.3);
+}
+
+.final-target-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 68, 68, 0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: pulseOverlay 1.5s ease infinite;
+}
+
+.target-icon {
+  font-size: 2.5rem;
+  animation: targetSpin 2s linear infinite;
+}
+
+@keyframes pulseOverlay {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes targetSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+  .player-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 0.75rem;
+    min-height: auto;
+    gap: 0.5rem;
+  }
+
+  .player-avatar {
+    font-size: 2rem;
+    min-width: 40px;
+  }
+
+  .player-details {
+    flex: 1;
+    width: 100%;
+  }
+
+  .player-name {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .selected-indicator {
+    top: -8px;
+    right: -8px;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .marked-by-me-indicator {
+    top: -8px;
+    left: -8px;
+    width: 25px;
+    height: 25px;
+    font-size: 1rem;
+  }
+
+  .player-card.selected {
+    border-width: 3px;
+    transform: scale(1.03);
+  }
+}
+
+@media (max-width: 480px) {
+  .player-card {
+    padding: 0.65rem;
+    border-radius: 10px;
+    min-height: auto;
+  }
+
+  .player-name {
+    font-size: 0.95rem;
+  }
+
+  .player-status {
+    font-size: 0.8rem;
+  }
+
+  .suspected-badge,
+  .final-target-badge {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+  }
+
+  .host-crown {
+    font-size: 0.9rem;
+    margin-left: 0.25rem;
+  }
+}
+
+/* Add this to the bottom of PlayerCard.css */
+
+.police-blink-badge {
+  display: inline-block;
+  font-size: 1.2em;
+  animation: softBlink 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.5)); /* Optional blue glow */
+}
+
+@keyframes softBlink {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+}
